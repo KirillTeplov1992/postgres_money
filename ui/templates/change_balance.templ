@@ -1,0 +1,43 @@
+package templates
+
+import "postgres_money/internal/account/models"
+
+templ ChangeBalance(accList []*models.Account){
+    <form
+        class="form"
+        id="change_balance_form"
+        action="/change_balance"
+        method="post"
+    >
+        <label for="account">Счет:</label>
+        <select class="select" id="account" name="account">
+            for _, acc := range accList{
+                <option value={ acc.ID }>{ acc.Name }</option>
+            }
+        </select>
+        <br>
+        <label for="balance">Баланс:</label>
+        <p class="balance"></p>
+        <label for="current_balance">Актуальный баланс</label>
+        <input
+            class="amount-box"
+            id="amount"
+            name="amount"
+            type="number"
+            step="0.01"
+            value="0.00"
+            style="text-align: right;"
+        >
+        <button
+            class="button"
+            id="add"
+            type="submit"
+            name="action"
+            value="add"
+        >
+            Добавить
+        </button>
+    </form>
+    <!-- Подключаем JS -->
+    <script src="/static/js/change_balance_page.js"></script>
+}

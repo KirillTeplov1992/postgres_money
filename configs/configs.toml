@@ -1,0 +1,7 @@
+bind_addr = ":5050"
+
+[store]
+user = "postgres"
+password = "3758"
+localhost = "5432"
+db_name = "money_test"

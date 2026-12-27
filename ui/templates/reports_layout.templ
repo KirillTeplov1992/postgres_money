@@ -1,0 +1,27 @@
+package templates
+
+templ ReportsLayout(contents templ.Component, title string){
+    @header(title)
+    <body>
+        <div class="bar bar--bg">
+            <div class="bar__content u-centered">
+                Домашняя бухгалтерия
+                <input type="checkbox" id="inpNavToggle">
+                <label class="bar__nav-toggle" for="inpNavToggle">
+                    <i class="material-icons">menu</i>
+                </label>
+                <nav class="nav">
+                    <a class="nav__link" href="/">Home</a>
+                    <a class="nav__link" href="/reports">График баланса</a>
+                    <a class="nav__link" href="/reports/bar">Финальный отчет</a>
+                    <a class="nav__link" href="/reports/pie">Отчет по категориям</a>         
+                </nav>
+            </div>
+        </div>
+        <div class="border"></div>
+        <main>
+            @contents
+        </main>
+        @footer()
+    </body>
+}

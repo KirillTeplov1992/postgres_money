@@ -1,0 +1,44 @@
+package templates
+
+templ SecurityHeader(title string){
+    <head>
+        <title>{ title }</title>
+        <meta charset='utf-8'>
+        <!-- Ссылка на CSS стили -->
+        <link rel="stylesheet" href="/static/css/main.css">
+        <link href="https://fonts.google.com/share?selection.family=Roboto:ital,wght@0,100..900;1,100..900">
+        <script src="/assets/js/htmx.min.js"></script>
+    </head>
+}
+
+templ SecFooter(){
+    <footer>Сайт создан на <strong>Golang</strong></footer>
+}
+
+templ SecurityLayout(contents templ.Component, title string){
+    @SecurityHeader(title)
+    <body>
+        <div class="bar bar--bg">
+            <div class="bar__content u-centered">
+                Анализ ценных бумаг
+                <input type="checkbox" id="inpNavToggle">
+                <label class="bar__nav-toggle" for="inpNavToggle">
+                    <i class="material-icons">menu</i>
+                </label>
+                <nav class="nav">
+                    <a class="nav__link" href="/">Home</a>
+                    <a class="nav__link" href="/create_security">Добавить ценню бумагу</a>
+                    <a class="nav__link" href="/make_deal?id=0">Совершить сделку</a>
+                    <a class="nav__link" href="/reload_securities">Обновить данные по ценным бумагам</a>
+                    <a class="nav__link" href="/securities_industries">Акции по индустриям</a>
+                    <a class="nav__link" href="/great_table">Величайшая таблица на земле</a>
+                </nav>
+            </div>
+        </div>
+        <div class="border"></div>
+        <main>
+            @contents
+        </main>
+        @SecFooter()
+    </body>
+}

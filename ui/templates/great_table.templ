@@ -1,0 +1,33 @@
+package templates
+
+import (
+    "fmt"
+	"postgres_money/internal/current_situatuion/models"
+)
+
+templ GreatTable(gt []*models.GreatTable){
+    <table class="content-table">
+        <thead>
+            <tr>
+                <th>Ценная бумага</th>
+                <th>Тикер</th>
+                <th>Инвестировано</th>
+                <th>Текущая стоимость</th>
+                <th>Дивиденды</th>
+                <th>Профит</th>
+                <th>Процент возврата</th>
+            </tr>
+        </thead>
+        for _, row := range gt{
+            <tr>
+                <td>{ fmt.Sprintf("%s", row.Name) }</td>
+                <td>{ fmt.Sprintf("%s", row.Ticker) }</td>
+                <td>{ fmt.Sprintf("%.2f", row.Invested) }</td>
+                <td>{ fmt.Sprintf("%.2f", row.CurrentValue) }</td>
+                <td>{ fmt.Sprintf("%.2f", row.Dividends) }</td>
+                <td>{ fmt.Sprintf("%.2f", row.Profit) }</td>
+                <td>{ fmt.Sprintf("%.2f", row.ReturnPCT) }</td>
+            </tr>
+        }
+    </table>
+}

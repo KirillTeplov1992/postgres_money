@@ -1,0 +1,30 @@
+package templates
+
+import (
+    "postgres_money/internal/securities/models"
+	"fmt"
+)
+
+templ SecurityTable(stocks []*models.MainTable) {
+    <table class="content-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Ценная бумага</th>
+            <th>Количество</th>
+            <th>Стоимость</th>
+        </tr>
+    </thead>
+    <tbody>
+        for _, st := range stocks{
+            <tr>
+                {{ link := fmt.Sprintf("/deals_security?id=%d", st.ID) }}
+                <td><a href = { link }>{ st.ID }</a></td>
+                <td>{ st.Name }</td>
+                <td>{ st.Quantity }</td>
+                <td>{ st.Amount }</td>
+            </tr>
+        }
+    </tbody>
+    </table>
+}

@@ -1,0 +1,27 @@
+package templates
+
+import (
+    "fmt"
+	"postgres_money/internal/current_situatuion/models"
+)
+
+templ IndustriesPercent(industries []*models.SecurityIndustry, balance *float64){
+    <table class="content-table">
+        <thead>
+            <tr>
+                <th>Ценная бумага</th>
+                <th>Сумма</th>
+                <th>Процент</th>
+            </tr>
+        </thead>
+        for _, row := range industries{
+            <tr>
+                <td>{ fmt.Sprintf("%s", row.Industry) }</td>
+                <td>{ fmt.Sprintf("%.2f", row.Amount) }</td>
+                <td>{ fmt.Sprintf("%.2f", row.Percent) }</td>
+            </tr>
+        }
+    </table>
+    <h1>Суммарный баланс</h1>
+    <h1>{ fmt.Sprintf("%.2f р", *balance) }</h1>
+}

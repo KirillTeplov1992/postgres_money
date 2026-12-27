@@ -1,0 +1,90 @@
+package templates
+
+
+import (	
+	"postgres_money/internal/securities/models"
+)
+
+templ CreateDeal(securitis []*models.SecurityStruct, id int){
+    <form
+        class="form"
+        id="deal_form"
+        action="/add_deal"
+        method="post"
+    >
+        <select
+            class="select"
+            id="security"
+            name="security">
+        for _, sec := range securitis{
+            if sec.ID == id{
+                <option value={ sec.ID } selected>{ sec.Name }</option>
+            } else {
+                <option value={ sec.ID }>{ sec.Name }</option>
+            }
+
+        }
+        </select>
+        <br>
+    /*input для цены*/
+        <label for="amount">Цена:</label>
+        <br>
+        <input
+            class="amount-box"
+            id="price"
+            name="price"
+            type="number"
+            step="0.0001"
+            value="0.0000"
+            style="text-align: right;"
+        >
+        <br>
+    /*input для количества*/
+        <label for="quantity">Количество</label>
+        <br>
+        <input
+            class="quantity-box"
+            id="quantity"
+            name="quantity"
+            type="number"
+            step="1"
+            value="0"
+            style="text-align: right;"
+        >
+        <select
+            class="select"
+            id="type_of_deal"
+            name="type_of_deal">
+                <option value="Покупка">Покупка</option>
+                <option value="Продажа">Продажа</option>
+        </select>
+        <br>
+        <label for="date">Дата:</label>
+        <br>
+        <input
+            class="date-box"
+            type="date"
+            id="date"
+            name="date"
+        >
+        <br>
+        <button
+            class="button"
+            id="add"
+            type="submit"
+            name="action"
+            value="add">
+                Добавить
+        </button>
+        <button
+            class="button"
+            id="add+"
+            type="submit"
+            name="action"
+            value="add+">
+                Добавить+
+        </button>
+    </form>
+    <!--Подключаем JS-->
+    <script src="/static/js/add_deal.js"></script>
+}
